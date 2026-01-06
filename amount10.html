@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details – Pro Look</title>
+
+<style>
+body{
+  font-family: Arial;
+  margin:0;
+  background:#f6fbff;
+}
+.page-wrapper{
+  max-width:1420px;
+  margin:auto;
+  background:#fff;
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+.container{display:flex;gap:40px;}
+.left-section{display:flex;gap:20px;width:55%;}
+.thumb-column{width:130px;display:flex;flex-direction:column;gap:15px;}
+.thumb{width:100%;height:120px;border-radius:10px;cursor:pointer;object-fit:cover;border:2px solid transparent;transition:.3s;}
+.thumb:hover{border-color:#0099ff;}
+#mainDisplay{flex:1;}
+.main-media{width:95%;border-radius:16px;object-fit:cover;}
+
+.video-thumb{position:relative;}
+.play-icon{
+  position:absolute;
+  top:40px;
+  left:40px;
+  width:40px;
+  height:40px;
+  background:rgba(0,0,0,0.55);
+  border-radius:50%;
+  color:#fff;
+  text-align:center;
+  line-height:40px;
+  font-size:22px;
+  pointer-events:none;
+}
+
+.right{flex:1;}
+.product-title{font-size:32px;font-weight:bold;color:#333; margin-left: 100px;}
+
+
+/* --- PRICE SECTION (2-LINE STYLE) --- */
+.final-price{
+  font-size:40px;
+  font-weight:700;
+  color:#138a13;
+  margin-top:10px;
+   margin-left: 120px;
+}
+
+
+.sub-price-line{
+  margin-top:5px;
+  font-size:25px;
+   margin-left: 120px;
+}
+
+.old-price{
+  text-decoration:line-through;
+  color:#777;
+}
+
+.discount{
+  color:red;
+  font-weight:bold;
+  margin-left:20px;
+  font-size:20px;
+}
+
+/* --- FEATURES TEXT STYLE (UPDATED) --- */
+.features{
+  margin:20px 0;
+  font-size:18px;
+  line-height:1.8;
+ margin-left: 120px;
+}
+
+.buy-btn,.cart-btn{
+  display:inline-block;
+  width:180px;
+  padding:14px;
+  font-size:16px;
+  border:none;
+  border-radius:10px;
+  color:#fff;
+  cursor:pointer;
+  text-align:center;
+  text-decoration:none;
+  margin-bottom:12px;
+   margin-left: 120px;
+}
+.buy-btn{background:#ff9900;}
+.cart-btn{background:#2ecc71;}
+
+@media(max-width:768px){
+  .container{flex-direction:column;}
+  .left-section{width:100%;flex-direction:column;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+<div class="container">
+
+  <div class="left-section">
+
+    <!-- Thumbnails -->
+    <div class="thumb-column">
+      <img class="thumb" src="https://i.postimg.cc/26FRG3Nh/P1.jpg" onclick="changeMedia(this.src,'image')">
+      <img class="thumb" src="https://i.postimg.cc/43s1t3P2/Pw.jpg" onclick="changeMedia(this.src,'image')">
+      <img class="thumb" src="https://i.postimg.cc/SKPG86xw/P3.jpg" onclick="changeMedia(this.src,'image')">
+
+      <!-- Video Thumbnail -->
+      <div class="video-thumb" onclick="changeMedia(videoURL,'video')">
+        <video class="thumb" muted>
+          <source src="https://res.cloudinary.com/djs5sv8bw/video/upload/v1765428214/WhatsApp_Video_2025-12-10_at_19.33.27_363775e5_u03pvr.mp4">
+        </video>
+        <div class="play-icon">▶</div>
+      </div>
+
+    </div>
+
+    <!-- Main Display -->
+    <div id="mainDisplay">
+      <img src="https://i.postimg.cc/ZYLxQdQY/Whats-App-Image-2025-12-10-at-19-33-29-dd4202ed.jpg" class="main-media">
+    </div>
+
+  </div>
+
+  <div class="right">
+
+    <h1 class="product-title">Couples PhotoFrame</h1>
+    <h2>Size: 131,30,196</h2>
+    
+
+    <!-- LINE 1 -->
+    <div class="final-price">
+      ₹<span id="finalPrice"></span><br>
+    </div>
+
+    <!-- LINE 2 -->
+    <div class="sub-price-line">
+      <span class="old-price">₹<span id="mrpPrice"></span></span>
+      <span class="discount">(<span id="discountText"></span>% OFF)</span>
+    </div>
+
+    <!-- FEATURES (with new style) -->
+    <p class="features">
+      ✓ Perfect for Couples & Gifts<br>
+      ✓ Beautiful Warm Lighting<br>
+      ✓ Engraved Forever Memory
+    </p>
+
+    <a href="am9.html"><button class="buy-btn">Buy Now</button></a><br><br>
+    <a href="cart.html"><button class="cart-btn">Add to Cart</button></a>
+
+  </div>
+
+</div>
+</div>
+
+<script>
+/* VIDEO LINK */
+const videoURL =
+"https://res.cloudinary.com/djs5sv8bw/video/upload/v1765428214/WhatsApp_Video_2025-12-10_at_19.33.27_363775e5_u03pvr.mp4";
+
+/* SWITCH IMAGE / VIDEO */
+function changeMedia(src,type){
+  let main=document.getElementById("mainDisplay");
+
+  if(type==="image"){
+    main.innerHTML = `<img src="${src}" class="main-media">`;
+  } else {
+    main.innerHTML =
+    `<video class="main-media" controls autoplay muted playsinline>
+        <source src="${src}" type="video/mp4">
+     </video>`;
+  }
+}
+
+/* ---- PRICE SETTINGS ---- */
+let mrp = 1500;      // Original price
+let discount = 20;   // 20% OFF
+
+/* ---- AUTO CALC ---- */
+let finalPrice = Math.round(mrp - (mrp * discount / 100));
+
+document.getElementById("mrpPrice").textContent = mrp;
+document.getElementById("discountText").textContent = discount;
+document.getElementById("finalPrice").textContent = finalPrice;
+</script>
+
+</body>
+</html>

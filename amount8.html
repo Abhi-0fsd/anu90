@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details – Pro Look</title>
+
+<style>
+body{
+  font-family: Arial;
+  margin:0;
+  background:#f6fbff;
+}
+.page-wrapper{
+  max-width:1420px;
+  margin:auto;
+  background:#fff;
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+.container{display:flex;gap:40px;}
+.left-section{display:flex;gap:20px;width:55%;}
+
+.thumb-column{
+  width:130px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.thumb{
+  width:100%;
+  height:120px;
+  border-radius:10px;
+  cursor:pointer;
+  object-fit:cover;
+  border:2px solid transparent;
+  transition:.3s;
+}
+.thumb:hover{border-color:#0099ff;}
+
+#mainDisplay{flex:1;}
+.main-media{
+  width:95%;
+  border-radius:16px;
+  object-fit:cover;
+}
+
+.right{flex:1;}
+
+.product-title{
+  font-size:32px;
+  font-weight:bold;
+  color:#333;
+  margin-left:100px;
+}
+
+.final-price{
+  font-size:40px;
+  font-weight:700;
+  color:#138a13;
+  margin-top:10px;
+  margin-left:120px;
+}
+
+.sub-price-line{
+  margin-top:5px;
+  font-size:25px;
+  margin-left:120px;
+}
+
+.old-price{
+  text-decoration:line-through;
+  color:#777;
+}
+
+.discount{
+  color:red;
+  font-weight:bold;
+  margin-left:20px;
+  font-size:20px;
+}
+
+.features{
+  margin:20px 0;
+  font-size:18px;
+  line-height:1.8;
+  margin-left:120px;
+}
+
+.buy-btn,.cart-btn{
+  display:inline-block;
+  width:180px;
+  padding:14px;
+  font-size:16px;
+  border:none;
+  border-radius:10px;
+  color:#fff;
+  cursor:pointer;
+  text-align:center;
+  text-decoration:none;
+  margin-bottom:12px;
+  margin-left:120px;
+}
+
+.buy-btn{background:#ff9900;}
+.cart-btn{background:#2ecc71;}
+
+@media(max-width:768px){
+  .container{flex-direction:column;}
+  .left-section{width:100%;flex-direction:column;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+<div class="container">
+
+  <div class="left-section">
+
+    <!-- Thumbnails (ONLY IMAGES NOW) -->
+    <div class="thumb-column">
+      <img class="thumb" src="https://i.postimg.cc/43XqNgLz/Whats-App-Image-2025-11-07-at-08-53-58-6ab0890f.jpg" onclick="changeMedia(this.src)">
+      <img class="thumb" src="https://i.postimg.cc/43s1t3P2/Pw.jpg" onclick="changeMedia(this.src)">
+      <img class="thumb" src="https://i.postimg.cc/SKPG86xw/P3.jpg" onclick="changeMedia(this.src)">
+    </div>
+
+    <!-- Main Display -->
+    <div id="mainDisplay">
+      <img src="https://i.postimg.cc/43XqNgLz/Whats-App-Image-2025-11-07-at-08-53-58-6ab0890f.jpg" class="main-media">
+    </div>
+
+  </div>
+
+  <div class="right">
+
+    <h1 class="product-title">Wood Engraved Frame</h1>
+
+    <div class="final-price">
+      ₹<span id="finalPrice"></span>
+    </div>
+
+    <div class="sub-price-line">
+      <span class="old-price">₹<span id="mrpPrice"></span></span>
+      <span class="discount">(<span id="discountText"></span>% OFF)</span>
+    </div>
+
+    <p class="features">
+      ✓ Perfect for Couples & Gifts<br>
+      ✓ Beautiful Warm Lighting<br>
+      ✓ Engraved Forever Memory
+    </p>
+
+    <a href="am9.html"><button class="buy-btn">Buy Now</button></a><br><br>
+    <a href="cart.html"><button class="cart-btn">Add to Cart</button></a>
+
+  </div>
+
+</div>
+</div>
+
+<script>
+/* IMAGE SWITCH ONLY */
+function changeMedia(src){
+  document.getElementById("mainDisplay").innerHTML =
+  `<img src="${src}" class="main-media">`;
+}
+
+/* ---- PRICE SETTINGS ---- */
+let mrp = 600;
+let discount = 25;
+
+/* ---- AUTO CALC ---- */
+let finalPrice = Math.round(mrp - (mrp * discount / 100));
+
+document.getElementById("mrpPrice").textContent = mrp;
+document.getElementById("discountText").textContent = discount;
+document.getElementById("finalPrice").textContent = finalPrice;
+</script>
+
+</body>
+</html>
